@@ -1,0 +1,86 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "figura_avatar_sync"
+version = "0.1.1"
+displayName = "Figura Avatar Sync"
+authors = "Sanseddy, RingoWay"
+description = '''
+Share Figura avatars with other players on the same Minecraft server, including servers running in offline mode. Admins can preview, block, unblock, and delete saved avatars.
+
+Figura is the only mod required on the client. Dedicated servers can run Figura Avatar Sync without Figura.
+
+Optional integrations
+• Sable and Sable Ragdolls let avatar parts follow the movement of the ragdoll.
+• Dwarf’s Tyranny scales the ragdoll to match the Dwarfism enchantment.
+• Cosmetic Armor Reworked or Cosmetic Armor Reworked Forked lets ragdolls display cosmetic armor and hide individual armor slots.
+• Simple Voice Chat and FiguraSVC let avatars with compatible scripts react to speech.
+• LuckPerms and FTB Ranks let you grant access to the admin menu with the figura_avatar_sync.admin permission.
+'''
+
+[[mixins]]
+config = "figura_avatar_sync.mixins.json"
+
+# Required game and loader versions.
+[[dependencies.figura_avatar_sync]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.figura_avatar_sync]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.219,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+# Figura is required on clients. The server only relays avatar data.
+[[dependencies.figura_avatar_sync]]
+modId = "figura"
+type = "required"
+versionRange = "[0.1.6+1.21.1]"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Sable Ragdolls integration is enabled when this mod is installed.
+[[dependencies.figura_avatar_sync]]
+modId = "sable_player_ragdoll"
+type = "optional"
+versionRange = "[0.8.1]"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Optional voice chat integration. Voice transport itself is handled by Simple Voice Chat.
+[[dependencies.figura_avatar_sync]]
+modId = "voicechat"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Optional FiguraSVC Lua events/API for relayed avatars.
+[[dependencies.figura_avatar_sync]]
+modId = "figurasvc"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+# Optional permission providers for the stored-avatar admin panel (node: figura_avatar_sync.admin).
+[[dependencies.figura_avatar_sync]]
+modId = "luckperms"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.figura_avatar_sync]]
+modId = "ftbranks"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

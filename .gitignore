@@ -1,0 +1,47 @@
+# Gradle caches and build outputs
+/.gradle/
+/build/
+/out/
+/bin/
+
+# Minecraft development instances and local data
+/run/
+/runs/
+/logs/
+/crash-reports/
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local third-party mod dependencies (see README Build)
+/deps/*.jar
+
+# IDE metadata
+/.idea/
+/.vscode/
+/.settings/
+/.project
+/.classpath
+*.iml
+*.ipr
+*.iws
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/local.properties
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+*~
+
+# Keep the Gradle wrapper in version control
+!/gradle/wrapper/gradle-wrapper.jar
+!/gradle/wrapper/gradle-wrapper.properties
+!/gradlew
+!/gradlew.bat

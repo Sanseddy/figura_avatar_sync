@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+group = 'dev.mirka.figura_avatar_sync'
+version = '0.1.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.268'
+    runs {
+        client {
+            client()
+        }
+    }
+    mods {
+        figura_avatar_sync {
+            sourceSet sourceSets.main
+        }
+    }
+}
+dependencies { compileOnly files('deps/figura.jar','deps/ragdoll.jar','deps/sable.jar','deps/sable-companion.jar','deps/voicechat.jar') }
+dependencies {
+    runtimeOnly files('deps/figura.jar', 'deps/ragdoll.jar', 'deps/sable.jar')
+}
+sourceSets {
+    test {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+tasks.jar { archiveBaseName = 'figura_avatar_sync'; preserveFileTimestamps = false; reproducibleFileOrder = true }
+
+// Dependency-free validation suite (no JUnit download required).
+tasks.register('validationTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs negative and boundary validation tests for the relay.'
+    dependsOn tasks.testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.mirka.figura_avatar_sync.ValidationTests'
+}
+tasks.named('check') { dependsOn tasks.named('validationTest') }
+
+tasks.named('test') { failOnNoDiscoveredTests = false }

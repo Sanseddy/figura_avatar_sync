@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "compatibilityLevel": "JAVA_21",
+  "package": "dev.mirka.figura_avatar_sync.mixin",
+  "client": [
+    "ComplexityDefaultsMixin",
+    "PlayerComplexityMixin",
+    "NetworkMixin",
+    "WardrobeMixin",
+    "AdminTabMixin",
+    "AdminIconMixin",
+    "ButtonAccessorMixin",
+    "AvatarManagerMixin",
+    "LocalAvatarLoaderMixin",
+    "FiguraSVCSoundCompatMixin",
+    "StatusWidgetMixin",
+    "ClientLevelAccessor",
+    "RagdollPartRendererMixin",
+    "AvatarPartFilterMixin",
+    "AvatarRenderStateAccessor",
+    "RagdollCameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "dev.mirka.figura_avatar_sync.OptionalSableMixins"
+}
